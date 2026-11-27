@@ -1,0 +1,11 @@
+{
+  "name": "trilhalog",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Triagem local de logs de servidores Minecraft Java",
+  "scripts": {
+    "test": "node --test",
+    "portatil": "node scripts/portatil.cjs"
+  },
+  "license": "MIT"
+}

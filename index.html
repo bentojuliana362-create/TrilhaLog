@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Ferramenta local para investigar logs de servidores Minecraft Java.">
+  <title>TrilhaLog · Analisador de logs do Minecraft</title>
+  <link rel="stylesheet" href="src/estilo.css">
+</head>
+<body>
+  <header class="barra"><div class="marca"><span class="simbolo" aria-hidden="true"><i></i><i></i><i></i></span>TrilhaLog</div><span class="local"><b aria-hidden="true"></b> Ferramenta local</span></header>
+  <main>
+    <div class="intro"><h1>Analise o log<br>do seu servidor.</h1>
+      <p>Encontre falhas de entrada, conflitos de mods e atrasos nos ticks do Minecraft Java. O arquivo fica no seu dispositivo.</p></div>
+    <section class="entrada" aria-labelledby="entrada-titulo">
+      <div><h2 id="entrada-titulo">Carregar um log</h2><p>Use o <code>latest.log</code> ou um arquivo de texto de até 8 MiB.</p></div>
+      <div class="acoes">
+        <label class="botao principal arquivo">Escolher arquivo<input type="file" id="arquivo" accept=".log,.txt,text/plain"></label>
+        <button type="button" id="demo">Testar com exemplo</button>
+      </div>
+      <details class="colar"><summary>Colar um trecho do log</summary>
+        <label for="texto">Linhas do servidor</label>
+        <textarea id="texto" rows="6" spellcheck="false" placeholder="[18:04:00] [Server thread/INFO]: ..."></textarea>
+        <button type="button" id="analisar">Analisar trecho</button>
+      </details>
+    </section>
+    <p id="estado" role="status" aria-live="polite"></p>
+    <section id="resultado" aria-labelledby="relatorio-titulo" hidden>
+      <div class="titulo-resultado"><div><p id="origem" class="origem"></p><h2 id="relatorio-titulo" tabindex="-1">Resultado da análise</h2></div>
+        <button type="button" id="exportar">Baixar resumo .txt</button></div>
+      <div class="numeros">
+        <div><strong id="linhas"></strong><span>Linhas lidas</span></div>
+        <div><strong id="registros"></strong><span>Registros sinalizados</span></div>
+        <div><strong id="categorias"></strong><span>Grupos de sinais</span></div>
+      </div>
+      <div id="grupos"></div>
+      <p class="nota">O resumo baixado inclui as categorias, as contagens, os números de linha e os próximos passos. Os trechos originais aparecem apenas aqui.</p>
+    </section>
+    <noscript>Ative o JavaScript do navegador para analisar o log no seu dispositivo.</noscript>
+  </main>
+  <template id="grupo"><article class="grupo">
+    <div class="linha-titulo"><span class="nivel"></span><span class="contagem"></span></div>
+    <h3></h3><p class="passo"></p>
+    <details><summary>Ver linhas de exemplo</summary><ul></ul></details>
+  </article></template>
+  <script src="src/analisador.js"></script>
+  <script src="src/interface.js"></script>
+</body>
+</html>
